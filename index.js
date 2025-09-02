@@ -46,7 +46,9 @@ async function sendNotification(
   senderProfilePic = null,
   sendingMessage,
   messageType,
-  chatId
+  chatId,
+  senderMail,
+  reciverMail
 ) {
   let payload;
 
@@ -61,6 +63,8 @@ async function sendNotification(
       data: {
         image: senderProfilePic || "",
         chat: chatId,
+        sender: senderMail,
+        receiver: reciverMail,
       },
     };
   } else {
@@ -73,6 +77,8 @@ async function sendNotification(
       data: {
         image: senderProfilePic || "",
         chat: chatId,
+        sender: senderMail,
+        receiver: reciverMail,
       },
     };
   }
@@ -134,7 +140,9 @@ db.collectionGroup("messages")
               senderProfilePic,
               messageSended,
               messageType,
-              chatId
+              chatId,
+              messageData.senderEmail,
+              reciverMail
             );
           } else {
             console.log("❌ No receiver FCM token found.");
